@@ -132,7 +132,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 4. Strap both boards to the tray and **finish all soldering now, before the battery goes into the case**: the panel, the heat switch, the meter's cable and the battery's socket. Tie a knot or a cable tie on the meter's cable inside, so that a pull does not reach the solder.
 5. If the cell needs another plug, change it **one wire at a time**, so that its two bare ends can never touch.
 6. Tape the battery to the base with the heat switch touching it. Screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
-7. Plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the panel's edge, the wire sleeve, the screws and the cable's hole with neutral-cure silicone.
+7. **Check the battery's plus and minus with a multimeter before you plug it in.** JST plugs are sold with either wire order, and a reversed battery can destroy the board or start a fire. The plug's + must meet the wire to BAT+. Then plug it in and close the hood with four M2.5 × 10 mm screws. Seal the panel's edge, the wire sleeve, the screws and the cable's hole with neutral-cure silicone.
 8. Strap the unit to the pipe, or put four 4 mm screws into the wall. Choose a sunny place with the panel facing up, and let the cable hang in a loop below the unit so that rain drips off it.
 
 Keep the cable under about 3 m and away from motor and mains wires.
