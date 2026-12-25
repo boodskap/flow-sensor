@@ -28,7 +28,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Choosing the meter](#choosing-the-meter) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [How it finds a leak](#how-it-finds-a-leak) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[How it fits together](#how-it-fits-together) · [Choosing the meter](#choosing-the-meter) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [How it finds a leak](#how-it-finds-a-leak) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [Packaging](#packaging)
 
 ## How it fits together
 
@@ -274,6 +274,12 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 - **Privacy.** Water use shows when a home is empty. Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
 
+## Packaging
+
+![The open box from above, with the water flow sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 195 x 195 x 125 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## In this repository
 
 | Folder | What is in it |
@@ -283,6 +289,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 | [`hardware`](hardware) | STL, 3MF and STEP files. `source` holds the 3D design and the settings of the pictures above. `pcb` holds the circuit board |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
