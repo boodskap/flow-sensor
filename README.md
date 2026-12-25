@@ -28,7 +28,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Choosing the meter](#choosing-the-meter) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [How it finds a leak](#how-it-finds-a-leak) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[How it fits together](#how-it-fits-together) · [Choosing the meter](#choosing-the-meter) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [How it finds a leak](#how-it-finds-a-leak) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
 
 ## How it fits together
 
@@ -93,6 +93,8 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 Use ASA for the sun, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30% infill. **Print the mount, saddle or shelf, with 6 walls and 50% infill:** it carries the load. Both mounts keep the solar panel facing up.
 
 > **Printed a shelf before 25 December 2026, 16:30 UTC?** Do not use it. That one was 6 mm thick, had no cheeks under it, and was too weak in a simulation. Print the new one. A saddle printed with 4 walls and 30% infill also fell short of our goal, so print it again with the settings above.
+>
+> The hood is 3 mm taller since then. An old one still fits a hand-wired sensor if it closes without pressing, but not the circuit board.
 
 ## Wiring
 
@@ -117,6 +119,45 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 If the meter's wires are marked, − goes to GND. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/flow_sensor_schematic.pdf), [the files for the board maker](hardware/pcb/fabrication/flow_sensor_gerbers.zip), [the parts list](hardware/pcb/fabrication/flow_sensor_parts_list.csv) and the placement file. Order 2 layers, 1.6 mm, with a lead-free finish. Fill in the shop's part numbers yourself, and check each part's direction in the maker's preview.
+
+**What differs from the wiring above**
+
+- A transistor (Q1) protects the XIAO from a reversed battery. Check the plug with a meter all the same.
+- Two capacitors (C1 and C2) steady the radio board's supply.
+- The two radio boards sit side by side. Never plug them onto each other here.
+
+| Socket | Plug | For |
+|---|---|---|
+| BATTERY | JST PH, 2 pins | The battery. The plug pair in the parts list above is another type |
+| SOLAR | JST XH, 2 pins | The panel |
+| HEAT SW | JST XH, 3 pins, the outer two used | The heat switch, either way round |
+| METER | JST XH, 4 pins, the outer two used | The meter's cable. If its wires are marked, − goes to − |
+
+**Building it**
+
+1. Solder the small parts, or have the board maker do it, then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, and solder the 14 pins and the two wires.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut everything below the board to 2 mm or less, and stick insulating (Kapton) tape over the tray's steel screw heads.** Two of them lie under the board, about 0.3 mm from the nearest pins, and a long pin there could cause a short.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
+
+In the assembly below, screw the tray down first (step 6). Then lay the board on it on 2.5 mm foam tape that does not conduct, and put the tray's left cable tie over the board. Put no other screws there, because the battery is right below. The board needs the hood from this repository in its present height (38.4 mm as printed), which is 3 mm taller than the first one. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
+
+To make this a product, the next step is one board with its own certified radio module.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -137,7 +178,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 2. **On a level pipe**, push two cable ties through the saddle's tunnels and lay the meter's cable in its groove, end through the base's hole. Screw the saddle to the base from below with four M2.5 × 10 mm screws.
    **On an upright pipe or a wall**, screw the shelf to the base from below with four M2.5 × 14 mm screws (their heads go into the shelf's hollows) and lead the cable through its middle hole.
 3. Screw the sunshade to the hood through the spacers with four M2.5 × 12 mm countersunk screws and nuts, and bond in the panel with its wires through the sleeve. Stick the LoRa antenna flat inside the hood's long wall.
-4. Strap both boards to the tray and **finish all soldering now, before the battery goes into the case**: the panel, the heat switch, the meter's cable and the battery's socket. Tie a knot or a cable tie on the meter's cable inside, so that a pull does not reach the solder.
+4. Strap both boards to the tray (or build the [circuit board](#circuit-board)) and **finish all soldering now, before the battery goes into the case**: the panel, the heat switch, the meter's cable and the battery's socket. Tie a knot or a cable tie on the meter's cable inside, so that a pull does not reach the solder.
 5. If the cell needs another plug, change it **one wire at a time**, so that its two bare ends can never touch.
 6. Tape the battery to the base with the heat switch touching it. Screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
 7. **Check the battery's plus and minus with a multimeter before you plug it in.** JST plugs are sold with either wire order, and a reversed battery can destroy the board or start a fire. The plug's + must meet the wire to BAT+. Then plug it in and close the hood with four M2.5 × 10 mm screws. Seal the panel's edge, the wire sleeve, the screws and the cable's hole with neutral-cure silicone.
@@ -223,7 +264,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 - **The total** is saved every 6 hours and before a restart by USB. If the battery runs flat, up to 6 hours of the count can be lost.
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging.
 - **Weather.** The housing sheds rain but is not sealed against standing water. Keep it off places that flood.
-- **Strength is only simulated.** In a simulation at 60 °C, a typical ASA print of either mount held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 3.4 for the shelf on a wall, 4.6 for the shelf on a pipe and 2.1 for the saddle. No print was tested, and a poorly bonded one can be much weaker. The simulation leaves out the screws, wall plugs, cable ties and the pipe. Don't mount the unit where it could fall on someone, and don't use it as a handle.
+- **Strength is only simulated.** In a simulation at 60 °C, a typical ASA print of either mount held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 3.2 for the shelf on a wall, 4.3 for the shelf on a pipe and 2.0 for the saddle. No print was tested, and a poorly bonded one can be much weaker. The simulation leaves out the screws, wall plugs, cable ties and the pipe. Don't mount the unit where it could fall on someone, and don't use it as a handle.
 - **Range and battery life** have not been measured. The estimate is about 4 mAh a day with the home receiver, or roughly three months without sun. LoRaWAN over a long distance uses more.
 - **Privacy.** Water use shows when a home is empty. Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
@@ -234,7 +275,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 |---|---|
 | [`firmware/flow_sensor`](firmware/flow_sensor) | The program. `flow_sensor.ino` and `flow_math.h` are about water. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files. `source` holds the 3D design and the settings of the pictures above |
+| [`hardware`](hardware) | STL, 3MF and STEP files. `source` holds the 3D design and the settings of the pictures above. `pcb` holds the circuit board |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
