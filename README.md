@@ -14,7 +14,7 @@ A small solar water flow sensor for homes that you can print and build yourself.
 - **Notices a tap left open.** When a single use passes 500 litres it warns within seconds, without waiting for the next report.
 - **Fits any pipe.** The meter comes in ½, ¾ or 1 inch. The sensor stays the same, and its mount holds pipes from 15 to 34 mm across.
 - **Runs on sunlight.** The meter's contact needs no power, so a 500 mAh battery and a small solar panel are enough.
-- **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass readings on to Boodskap, or a LoRaWAN gateway. You can switch later without opening the sensor.
+- **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass readings on to [Boodskap](https://boodskap.io), an IoT platform, or a LoRaWAN gateway. You can switch later without opening the sensor.
 
 ```mermaid
 flowchart LR
