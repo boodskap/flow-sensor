@@ -74,7 +74,7 @@ The sensor costs about **₹2,000** in parts, plus about ₹400 for printing and
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
 | Resistors 470 kΩ and 1 kΩ, capacitor 10 nF | 1 each | 10 (est.) |
 | **Printing and assembly** | | **400 (est.)** |
-| ASA filament, about 100 g; M2.5 screws: 14 mm (3, for the tray), 10 mm (8, or 4 with the shelf), 12 mm (4, only with the shelf), 12 mm countersunk with nuts (4); two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
+| ASA filament, about 100 g; M2.5 screws: 14 mm (3 for the tray, and 4 more with the shelf), 10 mm (8, or 4 with the shelf), 12 mm countersunk with nuts (4); two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
 | **Meter, 1 inch, with pulse output** | 1 | **1,250 to 4,750** |
 
 Sellers' listings for the meter, as examples: [Flowtech 25 mm, pulse of 1 or 10 litres as an option, ₹1,250](https://www.indiamart.com/proddetail/heavy-duty-multijet-water-meter-with-brass-registration-box-21131553548.html) and [Kranti 25 mm, pulse as an option, ₹4,750](https://www.indiamart.com/proddetail/25mm-kranti-water-meter-21840594055.html). The option may cost more than the listed price, and we have not bought either.
@@ -90,7 +90,9 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `base`, `tray`, `hood`, `sunshade`, `wire_sleeve` | 1 each | The housing, shared with other sensors |
 | `spacer_print_4` | 4 | Print solid |
 
-Use ASA for the sun, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30% infill. Both mounts keep the solar panel facing up.
+Use ASA for the sun, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30% infill. **Print the mount, saddle or shelf, with 6 walls and 50% infill:** it carries the load. Both mounts keep the solar panel facing up.
+
+> **Printed a shelf before 25 December 2026, 16:30 UTC?** Do not use it. That one was 6 mm thick, had no cheeks under it, and was too weak in a simulation. Print the new one. A saddle printed with 4 walls and 30% infill also fell short of our goal, so print it again with the settings above.
 
 ## Wiring
 
@@ -133,13 +135,13 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 1. Have a plumber fit the meter: level, dial up, arrow with the flow, and with a stop valve before it.
 2. **On a level pipe**, push two cable ties through the saddle's tunnels and lay the meter's cable in its groove, end through the base's hole. Screw the saddle to the base from below with four M2.5 × 10 mm screws.
-   **On an upright pipe or a wall**, screw the shelf to the base from below with four M2.5 × 12 mm screws and lead the cable through its middle hole.
+   **On an upright pipe or a wall**, screw the shelf to the base from below with four M2.5 × 14 mm screws (their heads go into the shelf's hollows) and lead the cable through its middle hole.
 3. Screw the sunshade to the hood through the spacers with four M2.5 × 12 mm countersunk screws and nuts, and bond in the panel with its wires through the sleeve. Stick the LoRa antenna flat inside the hood's long wall.
 4. Strap both boards to the tray and **finish all soldering now, before the battery goes into the case**: the panel, the heat switch, the meter's cable and the battery's socket. Tie a knot or a cable tie on the meter's cable inside, so that a pull does not reach the solder.
 5. If the cell needs another plug, change it **one wire at a time**, so that its two bare ends can never touch.
 6. Tape the battery to the base with the heat switch touching it. Screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
 7. **Check the battery's plus and minus with a multimeter before you plug it in.** JST plugs are sold with either wire order, and a reversed battery can destroy the board or start a fire. The plug's + must meet the wire to BAT+. Then plug it in and close the hood with four M2.5 × 10 mm screws. Seal the panel's edge, the wire sleeve, the screws and the cable's hole with neutral-cure silicone.
-8. Strap the unit to the pipe, or put four 4 mm screws into the wall. Choose a sunny place with the panel facing up, and let the cable hang in a loop below the unit so that rain drips off it.
+8. Strap the unit to the pipe, or put four 4 mm screws, about 40 mm long, into the wall with plugs that suit it. Choose a sunny place with the panel facing up, and let the cable hang in a loop below the unit so that rain drips off it.
 
 Keep the cable under about 3 m and away from motor and mains wires.
 
@@ -221,6 +223,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 - **The total** is saved every 6 hours and before a restart by USB. If the battery runs flat, up to 6 hours of the count can be lost.
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging.
 - **Weather.** The housing sheds rain but is not sealed against standing water. Keep it off places that flood.
+- **Strength is only simulated.** In a simulation at 60 °C, a typical ASA print of either mount held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 3.4 for the shelf on a wall, 4.6 for the shelf on a pipe and 2.1 for the saddle. No print was tested, and a poorly bonded one can be much weaker. The simulation leaves out the screws, wall plugs, cable ties and the pipe. Don't mount the unit where it could fall on someone, and don't use it as a handle.
 - **Range and battery life** have not been measured. The estimate is about 4 mAh a day with the home receiver, or roughly three months without sun. LoRaWAN over a long distance uses more.
 - **Privacy.** Water use shows when a home is empty. Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
