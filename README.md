@@ -136,6 +136,7 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schem
 
 - A transistor (Q1) protects the XIAO from a reversed battery. Check the plug with a meter all the same.
 - Two capacitors (C1 and C2) steady the radio board's supply.
+- A surge protection chip (U3, USBLC6-2SC6) sits right at the meter cable's plug. It is meant to take static and the spikes that distant lightning puts on the cable. It does not help against a direct or near strike. The hand wiring does not have it.
 - The two radio boards sit side by side. Never plug them onto each other here.
 
 | Socket | Plug | For |

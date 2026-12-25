@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "25719100-43b9-581a-b6f1-412e72acb27f") (paper "A3")
-(title_block (title "Flow sensor board") (date "2026-12-25") (rev "0.1") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
+(title_block (title "Flow sensor board") (date "2026-12-25") (rev "0.2") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
 (lib_symbols (symbol "boodskap:XIAO_nRF52840"
     (exclude_from_sim no)
     (in_bom yes)
@@ -1517,6 +1517,339 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
+(symbol "Power_Protection:USBLC6-2SC6"
+    (pin_names
+      (hide yes))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0.635 5.715 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "USBLC6-2SC6"
+      (at 0.635 3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 1.27 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+          (italic yes))
+        (justify left)
+        (hide yes)))
+    (property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+      (at 1.27 -8.255 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)
+        (hide yes)))
+    (property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_keywords" "usb ethernet video"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_fp_filters" "SOT?23*"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (symbol "USBLC6-2SC6_0_0"
+      (circle
+        (center -1.524 0)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 1.524 -2.54)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_0_1"
+      (polyline
+        (pts
+          (xy -2.54 0)
+          (xy 2.54 0))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.54 -2.54)
+          (xy 2.54 -2.54))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 0.508)
+          (xy -1.016 0.508)
+          (xy -1.524 1.524)
+          (xy -2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 -3.048)
+          (xy -1.016 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 1.524)
+          (xy -2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 -4.064)
+          (xy -2.032 -4.064)
+          (xy -1.524 -3.048)
+          (xy -1.016 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -1.143)
+          (xy -0.508 -0.762)
+          (xy 0.508 -0.762))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0 2.54)
+          (xy -0.508 2.032)
+          (xy 0.508 2.032)
+          (xy 0 1.524)
+          (xy 0 -4.064)
+          (xy -0.508 -4.572)
+          (xy 0.508 -4.572)
+          (xy 0 -5.08))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -1.778)
+          (xy -0.508 -1.778)
+          (xy 0 -0.762)
+          (xy 0.508 -1.778))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 1.524)
+          (xy 2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 -3.048)
+          (xy 2.032 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 0.508)
+          (xy 1.016 0.508)
+          (xy 1.524 1.524)
+          (xy 2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 -4.064)
+          (xy 1.016 -4.064)
+          (xy 1.524 -3.048)
+          (xy 2.032 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_1_1"
+      (rectangle
+        (start -2.54 2.794)
+        (end 2.54 -5.334)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background)))
+      (polyline
+        (pts
+          (xy -0.508 2.032)
+          (xy -1.524 2.032)
+          (xy -1.524 -4.572)
+          (xy -0.508 -4.572))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -4.572)
+          (xy 1.524 -4.572)
+          (xy 1.524 2.032)
+          (xy 0.508 2.032))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (pin passive line
+        (at -5.08 0 0)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -5.08 -2.54 0)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "VBUS"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 -7.62 90)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 0 180)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 -2.54 180)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
 (symbol "power:PWR_FLAG"
     (power)
     (pin_numbers
@@ -1828,7 +2161,7 @@
 (label "+5V" (at 123.19 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "176afc7f-6dfb-5903-b33f-ca1e1eb68e67"))
 (wire (pts (xy 133.35 96.52) (xy 135.89 96.52)) (stroke (width 0) (type default)) (uuid "bdf02663-b2e4-5dcf-9ba5-33bcaa547696"))
 (label "SOLAR" (at 135.89 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9fff0162-2eb1-5bd8-aa20-b056ed4330aa"))
-(rectangle (start 157.48 83.82) (end 231.14 134.62) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "742b9eef-c887-5fec-9a0c-1ae868eab5ca"))
+(rectangle (start 157.48 83.82) (end 274.32 134.62) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "742b9eef-c887-5fec-9a0c-1ae868eab5ca"))
 (text "Water meter's pulse contact" (exclude_from_sim no) (at 158.98 82.82 0) (effects (font (size 1.8 1.8)) (justify left bottom)) (uuid "5cf4e687-666a-52f5-bd0a-c2e0dbbe9858"))
 (symbol (lib_id "Connector_Generic:Conn_01x04") (at 182.88 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "50133713-b3c6-58a2-8f84-4dba62ea71f9")
   (property "Reference" "J4" (at 182.88 100.14 0) (effects (font (size 1.27 1.27))))
@@ -1848,61 +2181,84 @@
   (property "Value" "GND" (at 170.26 111.76 90) (effects (font (size 1.27 1.27))))
   
   (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "#PWR014") (unit 1)))))
-(symbol (lib_id "Device:R") (at 190.50 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6a65124a-71b4-5c43-a53c-7d0eb64a67a7")
-  (property "Reference" "R2" (at 196.10 105.08 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "470k" (at 197.70 107.88 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 190.50 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 190.50 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 470k, 0805" (at 190.50 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "470k 1% 0805" (at 190.50 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "R2") (unit 1)))))
-(wire (pts (xy 190.50 102.87) (xy 190.50 100.33)) (stroke (width 0) (type default)) (uuid "c205e548-119b-56a6-b2ab-067de9059675"))
-(symbol (lib_id "power:+3V3") (at 190.50 100.33 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "5d6d7ab0-4b30-5c5c-917d-0b0d029b2d10")
-  (property "Reference" "#PWR015" (at 190.50 95.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "+3V3" (at 190.50 96.13 0) (effects (font (size 1.27 1.27))))
+(symbol (lib_id "Power_Protection:USBLC6-2SC6") (at 208.28 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0c9763de-4e1c-5834-8281-6ab0b52b9815")
+  (property "Reference" "U3" (at 208.28 97.60 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "USBLC6-2SC6" (at 208.28 118.70 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 208.28 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 208.28 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Protection against static and surges for two wires, SOT-23-6" (at 208.28 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "USBLC6-2SC6" (at 208.28 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "U3") (unit 1)))))
+(wire (pts (xy 203.20 106.68) (xy 200.66 106.68)) (stroke (width 0) (type default)) (uuid "72f9cd7a-f065-5e65-95cc-6ccbb2ec23fd"))
+(label "PULSE_IN" (at 200.66 106.68 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "54a410d6-bb0d-57f5-ac66-9b8d03688a11"))
+(wire (pts (xy 203.20 109.22) (xy 200.66 109.22)) (stroke (width 0) (type default)) (uuid "b5c5247d-9f9e-581f-bf26-3f3903795175"))
+(label "PULSE_IN" (at 200.66 109.22 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c917c2e8-7ddc-5cc4-9902-53b54344a2ca"))
+(no_connect (at 208.28 101.60) (uuid "889104cb-1936-5370-b05a-c489e23977e4"))
+(wire (pts (xy 208.28 114.30) (xy 208.28 116.84)) (stroke (width 0) (type default)) (uuid "683a0c9d-7e68-57cf-b6a6-b9b5ebac0565"))
+(symbol (lib_id "power:GND") (at 208.28 116.84 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "5d6d7ab0-4b30-5c5c-917d-0b0d029b2d10")
+  (property "Reference" "#PWR015" (at 208.28 111.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 208.28 121.04 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "#PWR015") (unit 1)))))
-(wire (pts (xy 190.50 110.49) (xy 190.50 113.03)) (stroke (width 0) (type default)) (uuid "bb47e4ec-8ce5-5678-a3f6-f1b2020a729e"))
-(label "PULSE" (at 190.50 113.03 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2c69f6d6-907a-5a06-b609-ecc615d55bc0"))
-(symbol (lib_id "Device:R") (at 205.74 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "36647067-1bba-5ed0-8a1a-cb3b07fd9104")
-  (property "Reference" "R3" (at 211.34 105.08 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "1k" (at 212.14 107.88 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 205.74 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 205.74 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 1k, 0805" (at 205.74 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "1k 1% 0805" (at 205.74 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "R3") (unit 1)))))
-(wire (pts (xy 205.74 102.87) (xy 205.74 100.33)) (stroke (width 0) (type default)) (uuid "1ea07d6a-37a9-59a8-81f3-60b90e90c94e"))
-(label "PULSE" (at 205.74 100.33 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a78da07f-b1a2-57c5-9a53-d58fe780eccd"))
-(wire (pts (xy 205.74 110.49) (xy 205.74 113.03)) (stroke (width 0) (type default)) (uuid "486846e0-2352-547a-8ff5-e00cb9e301bd"))
-(label "PULSE_IN" (at 205.74 113.03 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6f3d57c8-5302-5ef1-9e8d-91f080f58139"))
-(symbol (lib_id "Device:C") (at 218.44 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3740d356-3fa9-5deb-9d1a-a156cc0eb44e")
-  (property "Reference" "C3" (at 224.04 105.08 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "10nF" (at 225.64 107.88 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 218.44 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 218.44 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Ceramic capacitor 10nF, X7R 16 V, 0805" (at 218.44 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "10nF X7R 16 V 0805" (at 218.44 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "C3") (unit 1)))))
-(wire (pts (xy 218.44 102.87) (xy 218.44 100.33)) (stroke (width 0) (type default)) (uuid "c5b78156-063d-5cf1-b387-944f19918f9e"))
-(label "PULSE" (at 218.44 100.33 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c90879e9-3152-5f3d-a498-d4fd213a65a0"))
-(wire (pts (xy 218.44 110.49) (xy 218.44 113.03)) (stroke (width 0) (type default)) (uuid "d945275d-f622-5090-b5df-8aafc12891d6"))
-(symbol (lib_id "power:GND") (at 218.44 113.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9056b372-0c95-5f48-bc0c-3a8b15a32fa3")
-  (property "Reference" "#PWR016" (at 218.44 108.03 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "GND" (at 218.44 117.23 0) (effects (font (size 1.27 1.27))))
+(wire (pts (xy 213.36 106.68) (xy 215.90 106.68)) (stroke (width 0) (type default)) (uuid "a57fb29a-26e6-5847-80cb-1c2dc6a00bc2"))
+(label "PULSE_IN" (at 215.90 106.68 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c283a644-bb25-596f-8f66-8b2bee8036d4"))
+(wire (pts (xy 213.36 109.22) (xy 215.90 109.22)) (stroke (width 0) (type default)) (uuid "67b1ddc6-d1d7-5b9d-8702-6942a07fd3e5"))
+(label "PULSE_IN" (at 215.90 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "403d985e-209f-5c7e-87d0-6cfd2b1fbec3"))
+(symbol (lib_id "Device:R") (at 236.22 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6a65124a-71b4-5c43-a53c-7d0eb64a67a7")
+  (property "Reference" "R2" (at 241.82 105.08 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "470k" (at 243.42 107.88 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 236.22 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 236.22 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 470k, 0805" (at 236.22 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "470k 1% 0805" (at 236.22 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "R2") (unit 1)))))
+(wire (pts (xy 236.22 102.87) (xy 236.22 100.33)) (stroke (width 0) (type default)) (uuid "9c20c8c6-de65-50ec-a006-691c07705541"))
+(symbol (lib_id "power:+3V3") (at 236.22 100.33 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9056b372-0c95-5f48-bc0c-3a8b15a32fa3")
+  (property "Reference" "#PWR016" (at 236.22 95.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "+3V3" (at 236.22 96.13 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "#PWR016") (unit 1)))))
+(wire (pts (xy 236.22 110.49) (xy 236.22 113.03)) (stroke (width 0) (type default)) (uuid "5645dfe2-b798-5481-90b9-209fec9d5013"))
+(label "PULSE" (at 236.22 113.03 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2a7649a9-2bb5-57a9-a655-0330dd1a20c8"))
+(symbol (lib_id "Device:R") (at 248.92 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "36647067-1bba-5ed0-8a1a-cb3b07fd9104")
+  (property "Reference" "R3" (at 254.52 105.08 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "1k" (at 255.32 107.88 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 248.92 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 248.92 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 1k, 0805" (at 248.92 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "1k 1% 0805" (at 248.92 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "R3") (unit 1)))))
+(wire (pts (xy 248.92 102.87) (xy 248.92 100.33)) (stroke (width 0) (type default)) (uuid "c2178403-5180-5796-b8fc-5fcd09558639"))
+(label "PULSE" (at 248.92 100.33 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bd93ddda-da0e-57ee-9ecb-34f15223bceb"))
+(wire (pts (xy 248.92 110.49) (xy 248.92 113.03)) (stroke (width 0) (type default)) (uuid "632ccfbf-fb4c-5c42-b411-eacda81844c1"))
+(label "PULSE_IN" (at 248.92 113.03 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2cc63801-4b07-566a-81a4-a5306836fdaf"))
+(symbol (lib_id "Device:C") (at 261.62 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3740d356-3fa9-5deb-9d1a-a156cc0eb44e")
+  (property "Reference" "C3" (at 267.22 105.08 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "10nF" (at 268.82 107.88 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 261.62 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 261.62 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Ceramic capacitor 10nF, X7R 16 V, 0805" (at 261.62 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "10nF X7R 16 V 0805" (at 261.62 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "C3") (unit 1)))))
+(wire (pts (xy 261.62 102.87) (xy 261.62 100.33)) (stroke (width 0) (type default)) (uuid "d0f5ba0b-7d3a-5ff8-8f63-26ce3af8390e"))
+(label "PULSE" (at 261.62 100.33 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4c2c20d5-aa1f-5e71-a6e0-a190fcc44d00"))
+(wire (pts (xy 261.62 110.49) (xy 261.62 113.03)) (stroke (width 0) (type default)) (uuid "017adaaf-ccd3-53a7-8acf-01dfcbd5d1f2"))
+(symbol (lib_id "power:GND") (at 261.62 113.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "d77f2405-af88-5060-be5c-7f0f18625c3a")
+  (property "Reference" "#PWR017" (at 261.62 108.03 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 261.62 117.23 0) (effects (font (size 1.27 1.27))))
+  
+  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "#PWR017") (unit 1)))))
 (symbol (lib_id "power:PWR_FLAG") (at 20.32 154.94 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e1a38922-67f7-529d-ab58-d474b39c472b")
   (property "Reference" "#FLG01" (at 20.32 149.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Value" "PWR_FLAG" (at 20.32 159.94 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "#FLG01") (unit 1)))))
 (wire (pts (xy 20.32 154.94) (xy 20.32 157.48)) (stroke (width 0) (type default)) (uuid "32af5723-3275-5e21-80af-00dbd0001f58"))
-(symbol (lib_id "power:GND") (at 20.32 157.48 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "d77f2405-af88-5060-be5c-7f0f18625c3a")
-  (property "Reference" "#PWR017" (at 20.32 152.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol (lib_id "power:GND") (at 20.32 157.48 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "01255aae-2110-5d18-874e-e253af3c407f")
+  (property "Reference" "#PWR018" (at 20.32 152.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Value" "GND" (at 20.32 161.68 0) (effects (font (size 1.27 1.27))))
   
-  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "#PWR017") (unit 1)))))
+  (instances (project "flow_sensor" (path "/25719100-43b9-581a-b6f1-412e72acb27f" (reference "#PWR018") (unit 1)))))
 (text "PROTOTYPE. This board has not been made or tested. Someone qualified must review it before it is ordered.\nNo mains voltage on this board.\nPins as in flow_sensor.ino: D6 meter contact (closed = LOW). D0 and D7 are free.\nMETER: contact between + and -. The two pins in the middle stay empty." (exclude_from_sim no) (at 35.32 149.94 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid "bce25ad1-aac7-5eb1-acc8-bf6cab42a0a0"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no))
