@@ -157,7 +157,7 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schem
 In the assembly below, screw the tray down first (step 6). Then:
 
 - Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. Use no screws and no cable ties for it: the battery is right below, and the tray's slots do not suit the board.
-- Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, clear of the sunshade's four nuts. The closed hood then keeps the board down. The pad should be 1 to 1.5 mm thicker than the gap to the roof and only touch lightly, so measure your gap first.
+- Stick a pad of soft foam, about 10 × 12 mm and 7 mm thick, on the flat top of the LoRa board, between its two rows of pin tips and at the end away from its button. The closed hood then keeps the board down. The gap to the roof is 5.7 mm in the 3D model. Measure yours, and take foam that is 1 to 1.5 mm thicker, so that it only touches lightly.
 
 The board needs the hood from this repository in its present height (38.4 mm as printed), which is 3 mm taller than the first one. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
 
