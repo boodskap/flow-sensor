@@ -1,7 +1,7 @@
 """Flow sensor board for the shared solar case. x and y are the case's own (middle of the base = 0, 0)."""
 from boardkit import Board, run
-# The corner at the top left stays open: the tray's cable tie at x = -13 goes over the board there,
-# and the wires from below come up through the tray's opening at (-22, 14)
+# The corner at the top left stays open for the wires that come up through the tray's opening at (-22, 14).
+# The board lies on foam tape and is held down by a foam pad between the LoRa board and the hood
 b = Board("flow_sensor", "Flow sensor board",
           outline=[(-17.9, -20), (34, -20, 4.5), (34, 20, 4.5), (-10.7, 20), (-10.7, 10.2, 0), (-17.9, 10.2)],
           notes=["Pins as in flow_sensor.ino: D6 meter contact (closed = LOW). D0 and D7 are free.",

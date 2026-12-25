@@ -74,7 +74,7 @@ The sensor costs about **₹2,000** in parts, plus about ₹400 for printing and
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
 | Resistors 470 kΩ and 1 kΩ, capacitor 10 nF | 1 each | 10 (est.) |
 | **Printing and assembly** | | **400 (est.)** |
-| ASA filament, about 100 g; M2.5 screws: 14 mm (3 for the tray, and 4 more with the shelf), 10 mm (8, or 4 with the shelf), 12 mm countersunk with nuts (4); two outdoor cable ties up to 7.5 mm wide; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
+| ASA filament, about 100 g; M2.5 screws: 14 mm (3 for the tray, and 4 more with the shelf), 10 mm (8, or 4 with the shelf), 12 mm countersunk with nuts (4); two outdoor cable ties up to 7.5 mm wide and a small one for the boards; neutral-cure silicone, foam tape, thin wire, heat-shrink | | 400 |
 | **Meter, 1 inch, with pulse output** | 1 | **1,250 to 4,750** |
 
 Sellers' listings for the meter, as examples: [Flowtech 25 mm, pulse of 1 or 10 litres as an option, ₹1,250](https://www.indiamart.com/proddetail/heavy-duty-multijet-water-meter-with-brass-registration-box-21131553548.html) and [Kranti 25 mm, pulse as an option, ₹4,750](https://www.indiamart.com/proddetail/25mm-kranti-water-meter-21840594055.html). The option may cost more than the listed price, and we have not bought either.
@@ -154,7 +154,12 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schem
 5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
 
-In the assembly below, screw the tray down first (step 6). Then lay the board on it on 2.5 mm foam tape that does not conduct, and put the tray's left cable tie over the board. Put no other screws there, because the battery is right below. The board needs the hood from this repository in its present height (38.4 mm as printed), which is 3 mm taller than the first one. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
+In the assembly below, screw the tray down first (step 6). Then:
+
+- Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. Use no screws and no cable ties for it: the battery is right below, and the tray's slots do not suit the board.
+- Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, clear of the sunshade's four nuts. The closed hood then keeps the board down. The pad should be 1 to 1.5 mm thicker than the gap to the roof and only touch lightly, so measure your gap first.
+
+The board needs the hood from this repository in its present height (38.4 mm as printed), which is 3 mm taller than the first one. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
 
 To make this a product, the next step is one board with its own certified radio module.
 
@@ -178,7 +183,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 2. **On a level pipe**, push two cable ties through the saddle's tunnels and lay the meter's cable in its groove, end through the base's hole. Screw the saddle to the base from below with four M2.5 × 10 mm screws.
    **On an upright pipe or a wall**, screw the shelf to the base from below with four M2.5 × 14 mm screws (their heads go into the shelf's hollows) and lead the cable through its middle hole.
 3. Screw the sunshade to the hood through the spacers with four M2.5 × 12 mm countersunk screws and nuts, and bond in the panel with its wires through the sleeve. Stick the LoRa antenna flat inside the hood's long wall.
-4. Strap both boards to the tray (or build the [circuit board](#circuit-board)) and **finish all soldering now, before the battery goes into the case**: the panel, the heat switch, the meter's cable and the battery's socket. Tie a knot or a cable tie on the meter's cable inside, so that a pull does not reach the solder.
+4. Strap both boards to the tray with a cable tie through the two slots beside them (or build the [circuit board](#circuit-board)) and **finish all soldering now, before the battery goes into the case**: the panel, the heat switch, the meter's cable and the battery's socket. Tie a knot or a cable tie on the meter's cable inside, so that a pull does not reach the solder.
 5. If the cell needs another plug, change it **one wire at a time**, so that its two bare ends can never touch.
 6. Tape the battery to the base with the heat switch touching it. Screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
 7. **Check the battery's plus and minus with a multimeter before you plug it in.** JST plugs are sold with either wire order, and a reversed battery can destroy the board or start a fire. The plug's + must meet the wire to BAT+. Then plug it in and close the hood with four M2.5 × 10 mm screws. Seal the panel's edge, the wire sleeve, the screws and the cable's hole with neutral-cure silicone.
