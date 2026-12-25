@@ -1,0 +1,219 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "hide": [
+  "shelf",
+  "upright"
+ ],
+ "looks": {
+  "panel": "solar_panel",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "tray": "teal",
+  "saddle": "blue",
+  "heat_switch": "black",
+  "pipe": "pvc",
+  "meter": "gold",
+  "register": "#25608f"
+ },
+ "cutaway": {
+  "cut": [
+   "base",
+   "hood",
+   "tray",
+   "shade",
+   "wire_sleeve",
+   "saddle"
+  ],
+  "view": [
+   -1,
+   -1,
+   0.5
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "hood": [
+    "Hood",
+    "printed, sealed"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "counts and sends"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh"
+   ],
+   "saddle": [
+    "Pipe saddle",
+    "held by two cable ties"
+   ],
+   "pipe": [
+    "Your pipe",
+    "15 to 34 mm across"
+   ],
+   "cable_b": [
+    "Meter's cable",
+    "two wires"
+   ],
+   "register": [
+    "Meter's dial",
+    "with a pulse contact"
+   ],
+   "meter": [
+    "Water meter",
+    "multi-jet, bought"
+   ]
+  },
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "scene": [
+   {
+    "name": "cable",
+    "cylinder": [
+     2.2,
+     9
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     0,
+     1.5
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_a",
+    "cylinder": [
+     2.2,
+     52
+    ],
+    "axis": "y",
+    "at": [
+     0,
+     -26,
+     -3
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_b",
+    "cylinder": [
+     2.2,
+     221
+    ],
+    "axis": "x",
+    "at": [
+     110.5,
+     -52,
+     -3
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_c",
+    "cylinder": [
+     2.2,
+     42
+    ],
+    "axis": "z",
+    "at": [
+     221,
+     -52,
+     18
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_d",
+    "cylinder": [
+     2.2,
+     32
+    ],
+    "axis": "y",
+    "at": [
+     221,
+     -36,
+     39
+    ],
+    "look": "black"
+   }
+  ]
+ },
+ "exploded": {
+  "hide": [
+   "pipe",
+   "meter",
+   "register"
+  ],
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   "radio",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "saddle"
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V 60 mA, 68 x 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Four spacers",
+    "printed"
+   ],
+   "wire_sleeve": [
+    "Wire sleeve",
+    "printed"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "nRF52840, Wio-SX1262"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "503035, 500 mAh"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "saddle": [
+    "Pipe saddle",
+    "printed"
+   ]
+  }
+ }
+}

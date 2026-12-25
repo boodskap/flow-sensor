@@ -1,0 +1,22 @@
+partdown 3
+part "Meter dial with pulse contact" {
+  bought
+  designation "Part of the meter: dial, lid and reed contact with its cable"
+  mass 200 g
+  color "#2f6f9f"
+  // rough: outline only
+  sketch ring_plan on xy { ring = circle(d: 98 mm) }
+  ring = extrude(ring_plan, 26 mm)
+  rim = chamfer(edges(ring.top, ring.sides), 3 mm)
+  sketch glass_plan on ring.top { glass = circle(d: 78 mm) }
+  glass = cut(glass_plan, depth: 4 mm)
+  color glass.floor "#f3f3ee"
+  sketch dial_plan on glass.floor { digits = rect(42 mm, 11 mm, center: [0, 14 mm], corner: 1 mm) }
+  dial = extrude(dial_plan, 0.8 mm)
+  color dial.end "#22282c"
+  // The clip-on contact, at the side where its magnet passes
+  sketch contact_plan on glass.floor { contact = rect(26 mm, 16 mm, center: [-14 mm, -20 mm], corner: 3 mm) }
+  contact = extrude(contact_plan, 9 mm)
+  color contact.end "#d8dde0"
+  frame foot = place(ring.bottom, at: [0, 0])
+}

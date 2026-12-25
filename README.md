@@ -28,7 +28,15 @@ flowchart LR
 
 ## Contents
 
-[Choosing the meter](#choosing-the-meter) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [How it finds a leak](#how-it-finds-a-leak) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[How it fits together](#how-it-fits-together) · [Choosing the meter](#choosing-the-meter) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [How it finds a leak](#how-it-finds-a-leak) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+
+## How it fits together
+
+![Cutaway of the flow sensor on a pipe, with its cable running to the water meter](docs/images/cutaway.png)
+
+![Exploded view of the flow sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the cable's path is only an example.
 
 ## Choosing the meter
 
@@ -74,8 +82,6 @@ Sellers' listings for the meter, as examples: [Flowtech 25 mm, pulse of 1 or 10 
 ## Printing
 
 The STL files in [`hardware/stl`](hardware/stl) are already turned the right way up, and none needs supports. [`all_printed_parts.3mf`](hardware/all_printed_parts.3mf) holds everything on one plate, **including both mounts**, so remove the one that you do not need. [The STEP file](hardware/flow_sensor.step) is there for changes in CAD.
-
-![Every part of the sensor, named](docs/images/exploded.png)
 
 | File | Copies | |
 |---|---|---|
@@ -225,7 +231,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 |---|---|
 | [`firmware/flow_sensor`](firmware/flow_sensor) | The program. `flow_sensor.ino` and `flow_math.h` are about water. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files |
+| [`hardware`](hardware) | STL, 3MF and STEP files. `source` holds the 3D design and the settings of the pictures above |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

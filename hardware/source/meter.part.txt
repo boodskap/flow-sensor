@@ -1,0 +1,18 @@
+partdown 3
+part "Water meter body" {
+  bought
+  designation "Multi-jet water meter, 1 inch, with pulse output"
+  mass 2.3 kg
+  color "#b48a3c"
+  // rough: shape and size of a common 25 mm multi-jet meter, 260 mm long
+  sketch flow_plan on yz { ring = circle(d: 40 mm) - circle(d: 26 mm) }
+  flow_tube = extrude(flow_plan, 260 mm)
+  sketch nut_plan on yz(4 mm) { nut = ngon(6, across: 47 mm) - circle(d: 26 mm) }
+  nut_in = extrude(nut_plan, 20 mm)
+  sketch nut_out_plan on yz(236 mm) { nut = ngon(6, across: 47 mm) - circle(d: 26 mm) }
+  nut_out = extrude(nut_out_plan, 20 mm)
+  sketch bowl_plan on xz { half = path([130 mm, -34 mm], line([165 mm, -34 mm]), line([178 mm, -18 mm]), line([178 mm, 40 mm]), line([130 mm, 40 mm])) }
+  bowl = revolve(bowl_plan, axis: y, at: 130 mm)
+  frame inlet = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame register_seat = place(bowl.top, at: [130 mm, 0])
+}
