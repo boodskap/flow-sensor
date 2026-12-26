@@ -132,6 +132,8 @@ This board can replace the wiring above. The radio boards are the same bought on
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/flow_sensor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/flow_sensor_schematic.pdf), [the files for the board maker](hardware/pcb/fabrication/flow_sensor_gerbers.zip), [the parts list](hardware/pcb/fabrication/flow_sensor_parts_list.csv) and the placement file. Order 2 layers, 1.6 mm, with a lead-free finish. Fill in the shop's part numbers yourself, and check each part's direction in the maker's preview.
 
 **What differs from the wiring above**
