@@ -4,6 +4,10 @@ A small solar water flow sensor for homes that you can print and build yourself.
 
 ![The flow sensor strapped to a pipe beside a water meter](docs/images/hero.jpg)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -121,9 +125,7 @@ If the meter's wires are marked, − goes to GND. The radio board uses D1 to D5 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#flow-sensor).
 
 This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change.
 
